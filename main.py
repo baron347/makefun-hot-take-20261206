@@ -18,6 +18,8 @@ def main():
     assert ENTRY.strip(), "entry must not be only whitespace"
     assert "\n" not in ENTRY, "entry must be a single line"
     assert ENTRY.endswith("."), "entry must end with a full stop"
+    # The brief forbids hedging: no qualifier may sneak into the line.
+    assert not any(w in ENTRY.lower() for w in ("maybe", "perhaps", "might", "could", "probably")), "entry must not hedge"
     # The line must name a concrete agent habit, not a vague mood:
     # a junior that never sleeps, never asks, and rewrites working code
     # to chase a bug of its own invention.
